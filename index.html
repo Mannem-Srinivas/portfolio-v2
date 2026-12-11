@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Srinivas Mannem</title>
+<meta name="description" content="Srinivas Mannem, Software Engineer building document AI, GraphRAG and hybrid-search retrieval systems in Python and Java.">
+<meta property="og:title" content="Srinivas Mannem, Software Engineer">
+<meta property="og:description" content="Document AI, a GraphRAG pull-request reviewer and a multimodal hybrid-search RAG assistant.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mannem-srinivas.github.io/portfolio-v2/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ff4a1c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@600;800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a confident personal site, edited like an annual report, precise like an engineering spec
+   IDEA   the portfolio is a retrieval index: every claim is a passage you can search, rank and cite
+   PICTURE a live 3D cloud of résumé passages on a vermilion field; a hybrid search lights up the top 4 with links
+   COLOUR white / near-black ground, black ink, vermilion #ff4a1c as flat fields at top and bottom; night on #120d0b
+   TYPE   Sofia Sans Condensed 800 for the name and headings, Instrument Sans for text, JetBrains Mono for scores
+   LAYOUT name across the top; beneath, the vermilion band holds cloud (left) and search (right); phone stacks name, cloud, search */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#141110,#f4eee8);--mute:light-dark(#5e5753,#a99f98);--line:light-dark(#e8e2de,#2e2420);--soft:light-dark(#f6f2ef,#1a1310);--panel:light-dark(#ffffff,#1c1512);--red:#ff4a1c;--onred:#170a05;--deep:light-dark(#141110,#1f1714);--hl:light-dark(#ffd9cc,#5a2213)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:var(--red);color:var(--onred)}
+a{color:inherit}
+img,svg{max-width:100%}
+h1,h2,h3{font-family:'Sofia Sans Condensed','Arial Narrow',system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.4vw,52px)}
+h3{font-size:clamp(24px,2.4vw,30px)}
+p{margin:0}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding-block:clamp(44px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:20px;height:60px;padding-inline:max(5vw,16px);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.mark{font:800 24px/1 'Sofia Sans Condensed',sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px;flex:none}
+.mark i{width:14px;height:14px;background:var(--red);border-radius:50%;display:block}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none;text-decoration:none;font-size:15px;font-weight:500;padding:9px 12px;border-radius:99px;color:var(--mute);transition:color .2s,background .2s}
+.links a:hover,.links a.on{color:var(--ink);background:var(--soft)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border-radius:99px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 15.5px/1 'Instrument Sans',sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn.solid:hover{background:var(--red);border-color:var(--red);color:var(--onred)}
+.btn .ar{transition:transform .25s}
+.btn:hover .ar{transform:translateX(4px)}
+.hero{padding:clamp(28px,4vw,56px) max(5vw,16px) 0}
+.name{font-size:clamp(58px,13.6vw,214px);line-height:.84;letter-spacing:-.035em;margin-left:-.04em}
+.intro{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);margin-top:clamp(22px,3vw,40px);align-items:end}
+.lede{font-size:clamp(19px,1.7vw,22px);line-height:1.45;max-width:36em}
+.facts{display:grid;gap:10px;font-size:15px}
+.facts div{display:flex;gap:12px;align-items:baseline;border-top:1px solid var(--line);padding-top:10px}
+.facts b{font-weight:600;flex:none;width:6.2em;color:var(--mute);font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.field{background:var(--red);color:var(--onred);margin-top:clamp(28px,4vw,52px);margin-inline:calc(-1*max(5vw,16px));padding:clamp(18px,3vw,36px) max(5vw,16px)}
+.field .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);align-items:stretch}
+.fig{position:relative;min-height:460px;touch-action:pan-y}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.fig canvas:active{cursor:grabbing}
+.fig .hint{position:absolute;left:0;bottom:0;font-size:13.5px;font-weight:500;pointer-events:none}
+#tip{position:absolute;max-width:280px;background:var(--onred);color:#fff;font-size:13.5px;line-height:1.4;padding:9px 11px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .15s;z-index:3}
+#tip b{color:var(--red);display:block;font-weight:600}
+.ask{background:var(--panel);color:var(--ink);border-radius:16px;padding:clamp(18px,2vw,26px);display:flex;flex-direction:column;gap:14px;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.ask h2{font-size:30px}
+.qrow{display:flex;gap:8px}
+.qrow input{flex:1;font:16px 'Instrument Sans',sans-serif;min-height:48px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.qrow input:focus{outline:none;border-color:var(--red)}
+.qrow .btn{min-height:48px;border-radius:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:500 14px 'Instrument Sans',sans-serif;min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#res{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#res li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line);animation:in .35s ease both}
+#res .rk{font:800 22px/1 'Sofia Sans Condensed',sans-serif;color:var(--red)}
+#res p{font-size:14.5px;line-height:1.45}
+#res .meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--mute);margin-top:4px}
+#res .meta a{color:var(--ink);font-weight:600;font-family:'Instrument Sans',sans-serif;font-size:13px}
+mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 2px}
+.stat{font-size:13px;color:var(--mute)}
+.empty{font-size:14.5px;padding:12px 0;border-top:1px solid var(--line)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end;margin-bottom:clamp(28px,4vw,56px)}
+.head p{font-size:17px}
+.role{display:grid;gap:8px;font-size:15px}
+.role div{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:8px}
+.role span:last-child{text-align:right;font-weight:600}
+.sys{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(24px,3vw,40px);border-top:1px solid var(--line)}
+.sys.flip .vis{order:2}
+.vis{background:var(--soft);border-radius:18px;padding:clamp(14px,2vw,26px);transition:transform .4s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.vis svg{display:block;width:100%;height:auto}
+.vis figcaption{font-size:13.5px;color:var(--mute);margin-top:10px}
+figure{margin:0}
+.pg{fill:var(--panel);stroke:var(--line);stroke-width:1.5}
+.ln{fill:color-mix(in srgb,var(--ink) 16%,transparent)}
+.lnh{fill:color-mix(in srgb,var(--ink) 55%,transparent)}
+.hl{fill:var(--red);opacity:.32}
+.hl2{fill:var(--red);opacity:.16}
+.hl3{fill:var(--ink);opacity:.1}
+.cn{fill:none;stroke:var(--red);stroke-width:2}
+.dt{fill:var(--red)}
+.trk{fill:color-mix(in srgb,var(--ink) 8%,transparent)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 16px}
+.tags span{font-size:13.5px;font-weight:500;padding:4px 10px;border-radius:99px;border:1px solid var(--line)}
+ul.pts{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+ul.pts li{padding-left:22px;position:relative}
+ul.pts li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--red)}
+.big{display:flex;align-items:baseline;gap:12px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.big b{font:800 clamp(40px,4.4vw,56px)/1 'Sofia Sans Condensed',sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.big span{font-size:14.5px;color:var(--mute)}
+.deep{background:var(--deep);color:#f4eee8;--line:#3a302b;--mute:#b6aaa2;--soft:#2a211d;--ink:#f4eee8;--bg:#141110}
+.deep .head a{color:#f4eee8}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:clamp(28px,4vw,48px)}
+.nums div{background:var(--deep);padding:20px 22px}
+.nums b{display:block;font:800 clamp(44px,5vw,68px)/1 'Sofia Sans Condensed',sans-serif;letter-spacing:-.02em;color:var(--red);white-space:nowrap}
+.nums span{font-size:14.5px;color:var(--mute)}
+.bench{display:grid;gap:10px;margin-bottom:clamp(36px,5vw,64px)}
+.brow{display:grid;grid-template-columns:minmax(9em,15em) minmax(0,1fr) 4.5em;gap:14px;align-items:center;font-size:15px}
+.bar{height:22px;background:#2a211d;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);border-radius:6px;transform-origin:0 50%;animation:grow 1.4s cubic-bezier(.2,.7,.2,1) both}
+.bar.b2 i{background:#8d817a}
+.brow b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@keyframes grow{from{transform:scaleX(0)}}
+.lane{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) repeat(4,minmax(0,1fr));gap:12px}
+.st{position:relative;background:#1d1613;border:1px solid var(--line);border-radius:16px;padding:18px;z-index:1}
+.deep .st{background:color-mix(in srgb,#000 30%,var(--deep))}
+.st svg{width:44px;height:44px;display:block;margin-bottom:12px}
+.st h3{font-size:22px;margin-bottom:6px}
+.st p{font-size:14.5px;line-height:1.5;color:var(--mute)}
+.st.idx{border-style:dashed}
+.ico{fill:none;stroke:var(--red);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.track{position:absolute;left:calc(22% + 6px);right:10px;top:40px;height:2px;background:var(--line);z-index:0}
+.track i{position:absolute;top:-5px;left:0;width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 25%,transparent);animation:ride 5s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes ride{0%{left:0}85%,100%{left:calc(100% - 12px)}}
+.guard{margin-top:12px;margin-left:calc(22% + 3px);display:flex;gap:14px;align-items:center;border:1px solid var(--red);border-radius:16px;padding:14px 18px;font-size:14.5px}
+.guard svg{width:34px;height:34px;flex:none}
+.guard b{font-weight:600;color:var(--red)}
+.gr{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.gfig{background:var(--soft);border-radius:18px;padding:clamp(14px,2vw,24px)}
+.gfig svg{display:block;width:100%;height:auto}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.e{stroke:color-mix(in srgb,var(--ink) 16%,transparent);stroke-width:1.6;transition:stroke .4s,stroke-width .4s}
+.e.on{stroke:var(--red);stroke-width:3}
+.n{fill:var(--panel);stroke:color-mix(in srgb,var(--ink) 28%,transparent);stroke-width:1.6;transition:fill .4s,stroke .4s,stroke-width .4s}
+.n.seed{fill:var(--red);stroke:var(--red)}
+.n.hop{stroke:var(--red);stroke-width:3.5}
+.ring{fill:none;stroke:var(--red);stroke-width:1.4;stroke-dasharray:3 7;opacity:0;transition:opacity .4s}
+.ring.on{opacity:.55}
+.chg{fill:none;stroke:var(--ink);stroke-width:2}
+.leg{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px;color:var(--mute);margin-top:10px}
+.leg span{display:inline-flex;align-items:center;gap:7px}
+.leg i{width:13px;height:13px;border-radius:50%;display:inline-block;border:2px solid var(--red)}
+.leg i.s{background:var(--red)}
+.leg i.g{border-color:color-mix(in srgb,var(--ink) 30%,transparent)}
+.flow{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.flow li{position:relative;background:var(--soft);border-radius:14px;padding:16px}
+.flow li:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:16px;color:var(--red);font-weight:600;z-index:1}
+.flow b{display:block;font-weight:600;margin-bottom:4px}
+.flow span{font-size:14px;color:var(--mute);line-height:1.45;display:block}
+.sk{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.grp+.grp{margin-top:22px}
+.grp h3{font-size:20px;margin-bottom:10px;font-family:'Instrument Sans',sans-serif;font-weight:600;letter-spacing:0}
+.grp .chips{gap:8px}
+.grp .chip{min-height:40px;font-size:15px;display:inline-flex;align-items:center;gap:8px}
+.grp .chip sup{font:600 11.5px 'JetBrains Mono',monospace;color:var(--red);top:0}
+.grp .chip[aria-pressed=true] sup{color:var(--red)}
+.grp .chip.plain{background:transparent}
+.ev{background:var(--soft);border-radius:18px;padding:22px}
+.ev h3{font-size:34px}
+.ev ol{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.ev li{font-size:14.5px;line-height:1.5;border-top:1px solid var(--line);padding-top:10px}
+.ev li b{display:block;font-size:13px;font-weight:600;color:var(--red)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.card{border-top:2px solid var(--ink);padding-top:18px}
+.card .when{font-size:14px;color:var(--mute);margin:6px 0 14px}
+.card .big{border:0;padding:0;margin:0 0 12px}
+.ach{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.ach li{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px}
+.ach b{font:800 30px/1 'Sofia Sans Condensed',sans-serif;color:var(--red);white-space:nowrap}
+.contact{background:var(--red);color:var(--onred)}
+.contact h2{font-size:clamp(60px,10vw,150px);line-height:.88;letter-spacing:-.035em}
+.contact .grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.contact p{font-size:19px;max-width:30em;margin-top:18px}
+.mail{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font:600 clamp(18px,2vw,24px)/1.3 'Instrument Sans',sans-serif;overflow-wrap:anywhere}
+.contact .btn{border-color:var(--onred);color:var(--onred)}
+.contact .btn:hover{background:var(--onred);color:var(--red)}
+.contact .btn.solid{background:var(--onred);color:#fff}
+.contact .btn.solid:hover{background:#fff;color:var(--onred);border-color:#fff}
+.soc{display:grid;gap:0;margin-top:18px}
+.soc a{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-top:1.5px solid var(--onred);text-decoration:none;font-weight:600;font-size:17px}
+.soc a span:last-child{font-weight:400;overflow-wrap:anywhere;text-align:right}
+.soc a:hover{padding-left:8px;transition:padding .2s}
+footer{padding:22px max(5vw,16px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute)}
+.rv{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.pre{transform:translateY(32px)}
+@media(max-width:1000px){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}.flow li:nth-child(3)::after{display:none}.lane{grid-template-columns:repeat(2,minmax(0,1fr))}.st.idx{grid-column:1/-1}.track{display:none}.guard{margin-left:0}}
+@media(max-width:860px){.field .wrap,.intro,.head,.sys,.sk,.gr,.contact .grid{grid-template-columns:minmax(0,1fr)}.sys.flip .vis{order:0}.cols{grid-template-columns:minmax(0,1fr)}.fig{min-height:380px}}
+@media(max-width:600px){body{font-size:16px}.lane{grid-template-columns:minmax(0,1fr)}.fig{min-height:320px}.flow{grid-template-columns:minmax(0,1fr)}.flow li::after{display:none}.brow{grid-template-columns:minmax(0,1fr) 4em}.brow .bar{grid-column:1/-1;grid-row:2}.links a{padding:9px 8px;font-size:14px}.links a[href='#background']{display:none}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums div{padding:16px}.nums b{font-size:36px}.lede{font-size:18px}.qrow .btn{padding:0 14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv.pre{transform:none}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<nav aria-label="Main">
+  <a class="mark" href="#top" aria-label="Srinivas Mannem, home"><i></i>SM</a>
+  <div class="links">
+    <a href="#work">Work</a><a href="#graphrag">GraphRAG</a><a href="#omnirag">OmniRAG</a><a href="#skills">Skills</a><a href="#background">Background</a><a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1 class="name">Srinivas Mannem</h1>
+    <div class="intro">
+      <div>
+        <p class="lede">Software engineer building AI systems whose answers people can check: document AI for auditors at Innova Solutions, a GraphRAG pull-request reviewer for Java codebases, and a multimodal hybrid-search RAG assistant.</p>
+        <div class="cta">
+          <a class="btn solid" href="#work">See the work <span class="ar">→</span></a>
+          <a class="btn" href="https://github.com/Mannem-Srinivas">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/srinivas-mannem-56784a21b">LinkedIn</a>
+        </div>
+      </div>
+      <div class="facts">
+        <div><b>Now</b><span>Software Engineer, Innova Solutions, Hyderabad (since Aug 2025)</span></div>
+        <div><b>Focus</b><span>Python and Java: RAG, GraphRAG and hybrid search, with FastAPI and Spring Boot</span></div>
+        <div><b>Education</b><span>B.Tech CSE, VIT Vellore, CGPA 8.97</span></div>
+      </div>
+    </div>
+  </div>
+  <section class="field" aria-label="Search my résumé">
+    <div class="wrap">
+      <div class="fig" id="fig">
+        <canvas id="cloud" aria-label="A rotating 3D cloud of résumé passages grouped by section; search results light up"></canvas>
+        <div id="tip" role="status"></div>
+        <p class="hint">Each dot is a passage from my résumé, grouped by section. Drag to turn it.</p>
+      </div>
+      <div class="ask">
+        <h2>Ask my résumé</h2>
+        <p class="small mute">A small hybrid retriever, in the spirit of OmniRAG, running in your browser: BM25 and character-trigram similarity, fused with Reciprocal Rank Fusion. It returns the top 4 passages with their source, or nothing if nothing supports the query.</p>
+        <form class="qrow" id="qf" role="search">
+          <label for="q" class="small" style="position:absolute;left:-9999px">Search query</label>
+          <input id="q" type="search" autocomplete="off" placeholder="Try “call graph” or “retrieval latency”" value="code review">
+          <button class="btn solid" type="submit">Search</button>
+        </form>
+        <div class="chips" id="pre"></div>
+        <p class="stat mono" id="stat"></p>
+        <ol id="res" aria-live="polite"></ol>
+      </div>
+    </div>
+  </section>
+</header>
+
+<main>
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Document AI built for auditors and reviewers at Innova Solutions</h2>
+      <div class="role">
+        <div><span class="mute">Role</span><span>Software Engineer</span></div>
+        <div><span class="mute">Where</span><span>Hyderabad, India</span></div>
+        <div><span class="mute">When</span><span>Aug 2025 – Present</span></div>
+      </div>
+    </div>
+
+    <article class="sys rv">
+      <figure class="vis tilt"><svg id="v1" viewBox="0 0 440 280" role="img" aria-label="Two financial documents side by side with matched lines highlighted and connected"></svg>
+        <figcaption>Illustration: matched positions across two documents, with highlight overlays for auditors.</figcaption></figure>
+      <div>
+        <h3>Financial Document Comparison Engine</h3>
+        <div class="tags"><span>Python</span><span>FastAPI</span><span>PyMuPDF</span><span>GPT-4o Vision</span><span>Gradio</span><span>pytest</span><span>Black</span><span>Bandit</span><span>Safety</span></div>
+        <ul class="pts">
+          <li>Architected the engine for position-aware auditing of financial portfolios, using fuzzy-matching normalization to reduce false positives.</li>
+          <li>Shipped a Gradio web interface with JSON-driven highlight overlays for auditors.</li>
+          <li>Added zero-data-retention policies and automated CI/CD with pytest, Black, Bandit and Safety.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="sys flip rv">
+      <figure class="vis tilt"><svg id="v2" viewBox="0 0 440 280" role="img" aria-label="A contract with clauses highlighted by risk level, beside bars of estimated exposure per clause"></svg>
+        <figcaption>Illustration: colour-coded clause highlights and exposure per clause. Not client data.</figcaption></figure>
+      <div>
+        <h3>AI Contract Risk Analyzer</h3>
+        <div class="tags"><span>Streamlit</span><span>Azure OpenAI GPT-4o</span><span>Plotly</span><span>Pandas</span></div>
+        <ul class="pts">
+          <li>Parses PDF, DOCX and PPTX statements of work, flags risky clauses and estimates financial exposure per clause.</li>
+          <li>Developed colour-coded PDF risk highlighting and a Plotly/Pandas dashboard.</li>
+        </ul>
+        <div class="big"><b>15–30 min</b><span>estimated review time saved per document</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="graphrag" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>A GraphRAG pull-request reviewer that sees the code a change can break, not just similar code</h2>
+      <div>
+        <p>An AI pull-request reviewer and codebase chat for Java repositories, built entirely on free-tier tools.</p>
+        <div class="tags"><span>Java 21</span><span>Spring Boot</span><span>Spring AI</span><span>Neo4j</span><span>PostgreSQL</span><span>React</span><span>TypeScript</span><span>Gemini</span><span>Docker</span></div>
+        <a class="btn" href="https://github.com/Mannem-Srinivas/graphrag-pr-reviewer">On GitHub <span class="ar">→</span></a>
+      </div>
+    </div>
+    <div class="gr">
+      <figure class="gfig rv">
+        <div class="seg" role="group" aria-label="Retrieval mode">
+          <button class="chip" type="button" data-m="vec" aria-pressed="false">Vector search only</button>
+          <button class="chip" type="button" data-m="graph" aria-pressed="true">GraphRAG: + 1–2 hops</button>
+        </div>
+        <svg id="gsvg" viewBox="0 0 520 340" role="img" aria-label="A code graph: a changed method, its vector-search seeds, and the callers, callees and subtypes reached by graph traversal"></svg>
+        <div class="leg"><span><i class="s"></i>Vector top-K seed</span><span><i></i>Reached by Cypher traversal</span><span><i class="g"></i>Rest of the repository</span></div>
+        <figcaption class="small mute" style="margin-top:8px" id="gcap"></figcaption>
+      </figure>
+      <div class="rv">
+        <ul class="pts">
+          <li>Source code is parsed with JavaParser into a Neo4j graph of files, classes, methods and call, inheritance and import edges, with local ONNX embeddings.</li>
+          <li>Retrieval starts from vector top-K seeds and expands them by bounded Cypher traversal to 1–2-hop callers, callees and subtypes.</li>
+          <li>Streaming (SSE) codebase chat answers with file:line citations.</li>
+          <li>A React dashboard with impact-graph views, a PostgreSQL audit trail, and Testcontainers end-to-end tests.</li>
+        </ul>
+        <div class="big"><b>1–2 hops</b><span>of callers, callees and subtypes added to every review</span></div>
+      </div>
+    </div>
+    <h3 class="rv" style="margin-top:clamp(36px,5vw,64px)">From webhook to GitHub review, asynchronously</h3>
+    <ol class="flow rv">
+      <li><b>Webhook</b><span>A pull-request event arrives from GitHub.</span></li>
+      <li><b>Verify</b><span>HMAC-SHA256 checked on the raw request bytes.</span></li>
+      <li><b>Deduplicate</b><span>Idempotent handling of repeated deliveries.</span></li>
+      <li><b>Queue</b><span>A bounded, fail-fast queue for async review.</span></li>
+      <li><b>Retrieve</b><span>GraphRAG gathers the changed code and its neighbours.</span></li>
+      <li><b>Review</b><span>Gemini structured output is validated, then posted as a GitHub review.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band deep" id="omnirag">
+  <div class="wrap">
+    <div class="head rv">
+      <div>
+        <h2>OmniRAG found a correct source in the top 4 for every one of 34 test queries</h2>
+      </div>
+      <div>
+        <p>A locally hosted, multimodal hybrid-search RAG assistant that answers with source citations across PDF, DOCX, text, image, audio and video files.</p>
+        <div class="tags"><span>Python</span><span>LangChain</span><span>Qdrant</span><span>FastEmbed</span><span>Ollama</span><span>Whisper</span><span>Streamlit</span><span>Docker</span></div>
+      </div>
+    </div>
+
+    <div class="nums rv">
+      <div><b>100%</b><span>source Hit@4</span></div>
+      <div><b>0.963</b><span>MRR@4</span></div>
+      <div><b>~150 ms</b><span>p95 retrieval latency</span></div>
+      <div><b>3,340</b><span>chunks benchmarked over 34 queries</span></div>
+    </div>
+
+    <div class="bench rv" aria-label="Source Hit@4 compared with a dense-only baseline">
+      <div class="brow"><span>OmniRAG hybrid retrieval</span><div class="bar"><i style="width:100%"></i></div><b>100%</b></div>
+      <div class="brow"><span>Dense-only baseline</span><div class="bar b2"><i style="width:94.1%"></i></div><b>94.1%</b></div>
+      <p class="small mute">Source Hit@4 on the same 3,340 chunks and 34 queries: hybrid retrieval closes the 5.9-point gap.</p>
+    </div>
+
+    <h3 class="rv" style="margin-bottom:18px">How a question moves through it</h3>
+    <div class="lane rv">
+      <div class="track" aria-hidden="true"><i></i></div>
+      <div class="st idx">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path class="ico" d="M10 6h16l8 8v24H10z M26 6v8h8"/><path class="ico" d="M15 24h3l2-5 3 10 2-5h4"/></svg>
+        <h3>Ingest</h3>
+        <p>PDF, DOCX, text, image, audio and video. LLaVA captions images, Whisper transcribes audio, ffmpeg extracts video keyframes.</p>
+      </div>
+      <div class="st">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path class="ico" d="M6 22h12 M18 22l10-10h10 M18 22h20 M18 22l10 10h10"/><circle class="ico" cx="18" cy="22" r="3"/></svg>
+        <h3>Route</h3>
+        <p>Query routing by rules with an LLM fallback, plus history-aware rewriting of follow-up questions.</p>
+      </div>
+      <div class="st">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path class="ico" d="M6 10c12 0 14 12 22 12 M6 34c12 0 14-12 22-12 M28 22h10"/><circle class="ico" cx="28" cy="22" r="3"/></svg>
+        <h3>Retrieve</h3>
+        <p>Dense embeddings and BM25 in Qdrant, fused with Reciprocal Rank Fusion.</p>
+      </div>
+      <div class="st">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path class="ico" d="M8 12h18 M8 22h12 M8 32h22 M36 10v24 M31 29l5 5 5-5"/></svg>
+        <h3>Re-rank</h3>
+        <p>A cross-encoder re-ranks the fused candidates before they reach the model.</p>
+      </div>
+      <div class="st">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path class="ico" d="M6 8h32v22H20l-8 7v-7H6z M12 16h20 M12 22h12"/></svg>
+        <h3>Answer</h3>
+        <p>A Streamlit UI with streaming, cited answers, user feedback and SQLite-backed analytics.</p>
+      </div>
+    </div>
+    <div class="guard rv">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><path class="ico" d="M22 4l15 6v11c0 9-6 16-15 19C13 37 7 30 7 21V10z M15 22l5 5 9-10"/></svg>
+      <p><b>Guardrails</b> Rule-based checks against prompt injection and data extraction, with relevance thresholding.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="skills">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Retrieval systems in Python and Java, from Qdrant vectors to Neo4j graphs</h2>
+      <p class="mute">Pick a skill to see where my résumé shows it in use. The number is how many passages mention it.</p>
+    </div>
+    <div class="sk">
+      <div id="groups"></div>
+      <aside class="ev" id="ev" aria-live="polite"></aside>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="background" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Computer science at VIT, 500+ DSA problems, and a year leading the ISI chapter's projects</h2>
+    </div>
+    <div class="cols">
+      <article class="card rv">
+        <h3>Vellore Institute of Technology</h3>
+        <p class="when">B.Tech in Computer Science and Engineering, 2021 – 2025</p>
+        <div class="big"><b>8.97</b><span>CGPA</span></div>
+        <p>Coursework in Data Structures and Algorithms, OOP, Operating Systems, DBMS and Computer Networks.</p>
+      </article>
+      <article class="card rv">
+        <h3>Project Head, Instrument Society of India</h3>
+        <p class="when">VIT Chapter, Feb 2023 – Jan 2024</p>
+        <div class="big"><b>8 hours</b><span>ARDUINOVA 2.0</span></div>
+        <p>Led technical projects and events, including ARDUINOVA 2.0, a hands-on Arduino event.</p>
+      </article>
+      <article class="card rv">
+        <h3>Certifications and achievements</h3>
+        <p class="when">Problem solving and competitive programming</p>
+        <ul class="ach">
+          <li><b>500+</b><span>DSA problems solved across coding platforms (<a href="https://linktr.ee/srinivasmannem">profiles</a>)</span></li>
+          <li><b>2nd</b><span>on the Coding Ninjas college leaderboard, Jun – Jul 2025</span></li>
+          <li><b>Cert.</b><span>Data Structures and Algorithms certification</span></li>
+          <li><b>Xiaomi</b><span>Participated in Xiaomi Ode2Code 3.0</span></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap grid">
+    <div>
+      <h2>Let's talk.</h2>
+      <p>I like building AI systems whose answers trace back to a source: a document, a passage or a line of code. If you're hiring, I'd be glad to hear from you.</p>
+    </div>
+    <div>
+      <div class="mail"><span id="em">mannemsrinivas28@gmail.com</span></div>
+      <div class="cta" style="margin-top:14px">
+        <button class="btn solid" id="cp" type="button">Copy email</button>
+        <a class="btn" href="mailto:mannemsrinivas28@gmail.com">Write an email <span class="ar">→</span></a>
+      </div>
+      <div class="soc">
+        <a href="https://github.com/Mannem-Srinivas"><span>GitHub</span><span>github.com/Mannem-Srinivas</span></a>
+        <a href="https://www.linkedin.com/in/srinivas-mannem-56784a21b"><span>LinkedIn</span><span>in/srinivas-mannem-56784a21b</span></a>
+        <a href="https://linktr.ee/srinivasmannem"><span>Coding profiles</span><span>linktr.ee/srinivasmannem</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><span>© 2026 Srinivas Mannem</span><span>Hand-coded in HTML, CSS and canvas.</span></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const G={exp:'Innova Solutions',graph:'GraphRAG Reviewer',omni:'OmniRAG',sk:'Skills',edu:'VIT Vellore',lead:'Leadership',ach:'Achievements'};
+const A={exp:'#work',graph:'#graphrag',omni:'#omnirag',sk:'#skills',edu:'#background',lead:'#background',ach:'#background'};
+const C=[
+['exp','Software Engineer at Innova Solutions, Hyderabad, India, since August 2025.'],
+['exp','Architected a Financial Document Comparison Engine (Python, FastAPI, PyMuPDF, GPT-4o Vision) for position-aware auditing of financial portfolios, using fuzzy-matching normalization to reduce false positives.'],
+['exp','Shipped a Gradio web interface with JSON-driven highlight overlays for auditors; added zero-data-retention policies and automated CI/CD (pytest, Black, Bandit, Safety).'],
+['exp','Engineered an AI Contract Risk Analyzer (Streamlit, Azure OpenAI GPT-4o) that parses PDF, DOCX and PPTX SOWs, flags risky clauses and estimates financial exposure per clause.'],
+['exp','Developed color-coded PDF risk highlighting and a Plotly/Pandas dashboard, saving an estimated 15–30 minutes of review per document.'],
+['graph','GraphRAG PR Reviewer and Codebase Assistant, built with Java 21, Spring Boot, Spring AI, Neo4j, PostgreSQL, React, TypeScript, Gemini and Docker.'],
+['graph','Built an AI pull-request reviewer and codebase chat for Java repositories: source code is parsed (JavaParser) into a Neo4j graph of files, classes, methods and call/inheritance/import edges, with local ONNX embeddings.'],
+['graph','Implemented GraphRAG retrieval: vector top-K seeds expanded by bounded Cypher traversal to 1–2-hop callers, callees and subtypes, so each review sees the code a change can break, not just similar code.'],
+['graph','Designed a webhook-driven async review pipeline (raw-byte HMAC-SHA256 checks, idempotent deliveries, bounded fail-fast queue) that posts validated Gemini structured output as a GitHub review.'],
+['graph','Added streaming (SSE) codebase chat with file:line citations, a React dashboard with impact-graph views, a PostgreSQL audit trail, and Testcontainers end-to-end tests, all on free-tier tools.'],
+['omni','OmniRAG, a multimodal hybrid-search RAG assistant built with Python, LangChain, Qdrant, FastEmbed, Ollama, Whisper, Streamlit and Docker.'],
+['omni','Built a locally hosted RAG assistant with source citations across PDF, DOCX, text, image, audio and video files, using LLaVA captioning, Whisper transcription and ffmpeg keyframe extraction.'],
+['omni','Designed hybrid retrieval in Qdrant (dense + BM25 via Reciprocal Rank Fusion, cross-encoder re-ranking), with query routing (rules with LLM fallback) and history-aware query rewriting.'],
+['omni','Added rule-based guardrails against prompt injection and data extraction with relevance thresholding, and a Streamlit UI with streaming answers, feedback and SQLite-backed analytics.'],
+['omni','Benchmarked retrieval on 3,340 chunks and 34 queries: 100% source Hit@4 (vs. 94.1% dense-only), 0.963 MRR@4 and about 150 ms p95 retrieval latency.'],
+['sk','Languages: Java, Python, C++, SQL, JavaScript, TypeScript.'],
+['sk','Frameworks and libraries: Spring Boot, Spring AI, FastAPI, React, LangChain, Streamlit, Sentence-Transformers, FastEmbed, PyMuPDF, Pandas, NumPy, Plotly, Pydantic, ReportLab, Scikit-learn.'],
+['sk','AI / NLP: Retrieval-Augmented Generation (RAG), GraphRAG, Hybrid Search, Azure OpenAI (GPT-4o, GPT-4o Vision), Gemini, Ollama, Whisper, Prompt Engineering, NLP.'],
+['sk','Databases and tools: Neo4j, PostgreSQL, Qdrant, MySQL, SQLite, Git, GitHub, Docker, GitLab CI/CD, AWS Elastic Beanstalk, Postman.'],
+['edu','B.Tech in Computer Science and Engineering, Vellore Institute of Technology, Vellore, 2021–2025, CGPA 8.97.'],
+['edu','Coursework: Data Structures and Algorithms, OOP, Operating Systems, DBMS, Computer Networks.'],
+['lead','Project Head, Instrument Society of India, VIT Chapter (Feb 2023 – Jan 2024). Led technical projects and events, including ARDUINOVA 2.0, an 8-hour hands-on Arduino event.'],
+['ach','Data Structures and Algorithms certification.'],
+['ach','Solved 500+ DSA problems across coding platforms.'],
+['ach','Ranked 2nd on the Coding Ninjas college leaderboard (Jun – Jul 2025).'],
+['ach','Participated in Xiaomi Ode2Code 3.0.']
+].map(([g,t],i)=>({i,g,t}));
+
+/* ---------- hybrid retriever: BM25 + char trigrams, fused with RRF ---------- */
+const STOP=new Set('a an and the of for to in on with by at as is are was be from or i my me what which who how do does did have has about any use used using it its this that you your he his show tell'.split(' '));
+const tok=s=>(s.toLowerCase().replace(/c\+\+/g,'cpp').match(/[a-z0-9]+/g)||[]).filter(w=>!STOP.has(w));
+const D=C.map(c=>tok(c.t));
+const N=D.length,AVG=D.reduce((a,d)=>a+d.length,0)/N,DF={};
+D.forEach(d=>new Set(d).forEach(w=>{DF[w]=(DF[w]||0)+1}));
+const grams=s=>{const g=new Set(),x=' '+tok(s).join(' ')+' ';for(let i=0;i<x.length-2;i++)g.add(x.slice(i,i+3));return g};
+const TG=C.map(c=>grams(c.t));
+function search(q){
+  const qt=[...new Set(tok(q))];
+  if(!qt.length)return{hits:[],qt};
+  const bm=D.map(d=>{let s=0;for(const w of qt){const f=d.filter(x=>x===w).length;if(!f)continue;const idf=Math.log(1+(N-DF[w]+.5)/(DF[w]+.5));s+=idf*f*2.2/(f+1.2*(.25+.75*d.length/AVG))}return s});
+  const qg=grams(q);
+  const tr=TG.map(g=>{let n=0;for(const x of qg)if(g.has(x))n++;return qg.size&&g.size?n/Math.sqrt(qg.size*g.size):0});
+  const rank=(arr,min)=>arr.map((s,i)=>[i,s]).filter(x=>x[1]>min).sort((a,b)=>b[1]-a[1]);
+  const rb=rank(bm,0),rt=rank(tr,.08).slice(0,10),F={};
+  rb.forEach(([i],r)=>{F[i]={i,f:1/(61+r),b:r+1}});
+  rt.forEach(([i],r)=>{F[i]=F[i]||{i,f:0};F[i].f+=1/(61+r);F[i].t=r+1});
+  const hits=Object.values(F).filter(h=>bm[h.i]>0||tr[h.i]>=.2).sort((a,b)=>b.f-a.f).slice(0,4);
+  return{hits,qt};
+}
+const PRE=['code review','call graph','hybrid search','retrieval latency','GPT-4o Vision','leadership','Kubernetes'];
+$('#pre').innerHTML=PRE.map(p=>`<button class="chip" type="button" aria-pressed="false">${esc(p)}</button>`).join('');
+let HITS=[];
+function run(q){
+  const t0=performance.now(),{hits,qt}=search(q),ms=performance.now()-t0;
+  HITS=hits.map(h=>h.i);
+  const words=qt.filter(w=>w.length>1&&!['amp','lt','gt','quot'].includes(w)).map(w=>w==='cpp'?'c\\+\\+':w);
+  const re=words.length?new RegExp('\\b('+words.join('|')+')','gi'):null;
+  $('#stat').textContent=hits.length?`${hits.length} of ${N} passages · ${ms.toFixed(2)} ms`:`0 of ${N} passages · ${ms.toFixed(2)} ms`;
+  $('#res').innerHTML=hits.length?hits.map((h,k)=>{const c=C[h.i];let t=esc(c.t);if(re)t=t.replace(re,'<mark>$1</mark>');
+    return `<li><span class="rk">${k+1}</span><div><p>${t}</p><div class="meta mono"><a href="${A[c.g]}">${esc(G[c.g])} →</a><span>BM25 ${h.b?'#'+h.b:'–'}</span><span>trigram ${h.t?'#'+h.t:'–'}</span><span>RRF ${h.f.toFixed(4)}</span></div></div></li>`}).join('')
+    :`<li class="empty" style="display:block">Nothing in my résumé supports “${esc(q)}”, so the retriever returns nothing rather than a guess. OmniRAG's relevance threshold does the same.</li>`;
+  for(const b of document.querySelectorAll('#pre .chip'))b.setAttribute('aria-pressed',b.textContent.toLowerCase()===q.trim().toLowerCase());
+  aim();
+}
+$('#qf').addEventListener('submit',e=>{e.preventDefault();run($('#q').value)});
+$('#pre').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;$('#q').value=b.textContent;run(b.textContent)});
+
+/* ---------- 3D passage cloud ---------- */
+const cv=$('#cloud'),ctx=cv.getContext('2d'),fig=$('#fig'),tip=$('#tip');
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const gs=()=>(rnd()+rnd()+rnd()-1.5)/1.5;
+const CEN={exp:[-.62,-.3,.25],omni:[.55,-.38,-.15],graph:[.25,.5,.6],sk:[.02,-.02,-.65],edu:[-.55,.5,-.2],lead:[-.1,.7,.15],ach:[.68,.38,-.45]};
+const KS=Object.keys(CEN);
+C.forEach(c=>{const m=CEN[c.g];c.p=m.map(v=>v+gs()*.2)});
+const dust=Array.from({length:340},()=>{const m=CEN[KS[Math.floor(rnd()*KS.length)]],wide=rnd()<.3;return m.map(v=>(wide?0:v)+gs()*(wide?1.05:.34))});
+let W=0,H=0,ay=.7,ax=-.32,drag=null,qp=[0,0,0],qa=0,P=[],last=0,vis=true,hov=-1;
+const red=getComputedStyle(document.documentElement).getPropertyValue('--red').trim()||'#ff4a1c';
+const INK='#170a05';
+function proj(p,cx,cy,R){const ca=Math.cos(ay),sa=Math.sin(ay),cb=Math.cos(ax),sb=Math.sin(ax);
+  const x1=p[0]*ca+p[2]*sa,z1=-p[0]*sa+p[2]*ca,y2=p[1]*cb-z1*sb,z2=p[1]*sb+z1*cb,k=3.2/(3.2+z2);
+  return[cx+x1*R*k,cy+y2*R*k,z2,k]}
+function aim(){if(!HITS.length){qa=0;draw();return}
+  const t=[0,0,0];HITS.forEach(i=>C[i].p.forEach((v,j)=>t[j]+=v/HITS.length));
+  aim.t=t.map(v=>v*.6);if(RM){qp=aim.t.slice();qa=1}draw()}
+function pill(x,y,txt,bg,fg){ctx.font='600 13px "Instrument Sans",sans-serif';const w=ctx.measureText(txt).width+16;
+  x=Math.max(4,Math.min(W-w-4,x-w/2));y=Math.max(4,Math.min(H-26,y));
+  ctx.fillStyle=bg;ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,22,11):ctx.rect(x,y,w,22);ctx.fill();ctx.fillStyle=fg;ctx.fillText(txt,x+8,y+15.5)}
+function draw(){
+  if(!W)return;ctx.clearRect(0,0,W,H);
+  const cx=W/2,cy=H*.46,R=Math.min(W*.92,H*1.2)*.46;
+  for(const d of dust){const[x,y,z,k]=proj(d,cx,cy,R);ctx.globalAlpha=Math.max(.08,.42-z*.28);ctx.fillStyle=INK;ctx.beginPath();ctx.arc(x,y,1.3*k,0,6.283);ctx.fill()}
+  ctx.globalAlpha=1;
+  P=C.map(c=>proj(c.p,cx,cy,R));
+  if(HITS.length&&aim.t){if(!RM){qp=qp.map((v,j)=>v+(aim.t[j]-v)*.12);qa=Math.min(1,qa+.06)}
+    const Q=proj(qp,cx,cy,R);ctx.strokeStyle=INK;ctx.lineWidth=1.6;
+    HITS.forEach(i=>{const p=P[i];ctx.globalAlpha=.75*qa;ctx.beginPath();ctx.moveTo(Q[0],Q[1]);ctx.lineTo(p[0],p[1]);ctx.stroke()});
+    ctx.globalAlpha=qa;ctx.fillStyle=INK;ctx.beginPath();ctx.arc(Q[0],Q[1],9,0,6.283);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(Q[0],Q[1],3.5,0,6.283);ctx.fill();ctx.globalAlpha=1}
+  const order=P.map((p,i)=>i).sort((a,b)=>P[b][2]-P[a][2]);
+  for(const i of order){const[x,y,z,k]=P[i],hit=HITS.indexOf(i),r=(hit>=0?7.5:4.5)*k;
+    ctx.globalAlpha=hit>=0?1:Math.max(.35,.95-z*.4);
+    if(hit>=0){ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,r+5,0,6.283);ctx.fill()}
+    ctx.fillStyle=hit>=0?INK:(i===hov?'#fff':INK);ctx.beginPath();ctx.arc(x,y,r,0,6.283);ctx.fill()}
+  ctx.globalAlpha=1;
+  for(const g of KS){const pts=C.filter(c=>c.g===g).map(c=>P[c.i]);const mx=pts.reduce((a,p)=>a+p[0],0)/pts.length,my=Math.min(...pts.map(p=>p[1])),mz=pts.reduce((a,p)=>a+p[2],0)/pts.length;
+    ctx.globalAlpha=mz>.35?.45:1;pill(mx,my-34,G[g],INK,'#fff')}
+  ctx.globalAlpha=1;
+  HITS.forEach((i,k)=>{const p=P[i];pill(p[0]+22,p[1]-11,String(k+1),'#fff',INK)});
+}
+function size(){const r=fig.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height-28;cv.style.height=H+'px';cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);draw()}
+const ro=new ResizeObserver(size);ro.observe(fig);
+function loop(t){const dt=Math.min(50,t-(last||t));last=t;if(vis&&!drag)ay+=dt*.00011;if(vis)draw();requestAnimationFrame(loop)}
+const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting});io.observe(fig);
+if(!RM)requestAnimationFrame(loop);
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,ay,ax};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointerup',()=>{drag=null});
+cv.addEventListener('pointercancel',()=>{drag=null});
+cv.addEventListener('pointermove',e=>{
+  if(drag){ay=drag.ay+(e.clientX-drag.x)*.008;ax=Math.max(-1.2,Math.min(1.2,drag.ax+(e.clientY-drag.y)*.006));if(RM)draw();tip.style.opacity=0;return}
+  const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;let best=-1,bd=196;
+  P.forEach((p,i)=>{const d=(p[0]-mx)**2+(p[1]-my)**2;if(d<bd){bd=d;best=i}});
+  hov=best;if(RM)draw();
+  if(best<0){tip.style.opacity=0;return}
+  const c=C[best];tip.innerHTML=`<b>${esc(G[c.g])}</b>${esc(c.t.length>120?c.t.slice(0,118)+'…':c.t)}`;
+  const tx=Math.min(W-290,Math.max(0,P[best][0]+14)),ty=Math.max(0,P[best][1]-tip.offsetHeight-12);
+  tip.style.left=tx+'px';tip.style.top=ty+'px';tip.style.opacity=1});
+cv.addEventListener('pointerleave',()=>{tip.style.opacity=0;hov=-1;if(RM)draw()});
+
+/* ---------- document illustrations ---------- */
+const bars=(x,y,w,n,sd)=>{seed=sd;let o='';for(let i=0;i<n;i++){const ww=w*(.5+rnd()*.5);o+=`<rect class="ln" x="${x}" y="${y+i*17}" width="${ww.toFixed(0)}" height="7" rx="3.5"/>`}return o};
+const page=(x,w)=>`<rect class="pg" x="${x}" y="16" width="${w}" height="248" rx="10"/><rect class="lnh" x="${x+18}" y="30" width="${w*.45}" height="9" rx="4.5"/>`;
+{let o=page(16,176)+page(248,176)+bars(34,54,140,11,3)+bars(266,54,140,11,9);
+ [[2,3],[6,6],[9,8]].forEach(([a,b])=>{const ya=54+a*17+3.5,yb=54+b*17+3.5;
+  o+=`<rect class="hl" x="28" y="${ya-8.5}" width="152" height="17" rx="4"/><rect class="hl" x="260" y="${yb-8.5}" width="152" height="17" rx="4"/><path class="cn" d="M192 ${ya}C220 ${ya} 220 ${yb} 248 ${yb}"/><circle class="dt" cx="192" cy="${ya}" r="3.5"/><circle class="dt" cx="248" cy="${yb}" r="3.5"/>`});
+ $('#v1').innerHTML=o}
+{let o=page(16,230)+bars(34,54,194,12,21);const cl=[[1,2,'hl',.92],[5,5,'hl2',.48],[7,8,'hl3',.22],[10,11,'hl',.74]];
+ cl.forEach(([a,b,c,v],k)=>{const y=54+a*17-5,h=(b-a+1)*17;o+=`<rect class="${c}" x="28" y="${y}" width="206" height="${h}" rx="4"/>`;
+  const by=40+k*52;o+=`<rect class="trk" x="270" y="${by}" width="154" height="18" rx="5"/><rect class="${c==='hl3'?'lnh':'dt'}" x="270" y="${by}" width="${(154*v).toFixed(0)}" height="18" rx="5" ${c==='hl2'?'opacity=".55"':''}/><rect class="ln" x="270" y="${by+26}" width="${60+k*14}" height="6" rx="3"/>`});
+ $('#v2').innerHTML=o}
+/* ---------- GraphRAG illustration: seeds vs bounded traversal ---------- */
+{const NO={c:[260,170,'seed',0],s1:[78,62,'seed',0],s2:[452,286,'seed',0],a:[172,108,'',1],b:[186,244,'',1],d:[350,116,'',1],f:[352,228,'',1],e:[262,72,'',1],
+  a2:[100,178,'',2],d2:[430,58,'',2],f2:[300,304,'',2],d3:[438,170,'',2],
+  g1:[40,286,'',9],g2:[136,306,'',9],g3:[490,112,'',9],g4:[36,140,'',9],g5:[214,312,'',9],g6:[392,318,'',9],g7:[500,222,'',9],g8:[160,30,'',9],g9:[340,30,'',9]};
+ const ED=[['c','a',1],['c','b',1],['c','d',1],['c','f',1],['c','e',1],['a','a2',1],['d','d2',1],['f','f2',1],['d','d3',1],
+  ['s1','g8',0],['s1','g4',0],['g4','g1',0],['g1','g2',0],['g2','g5',0],['s2','g6',0],['s2','g7',0],['g3','g7',0],['g9','g3',0],['g8','g9',0],['g5','g6',0]];
+ const sv=$('#gsvg'),cap=$('#gcap');
+ const CAP={vec:'Vector search alone returns code that looks similar: here, two of the three seeds sit far from the change.',graph:'Bounded traversal adds the callers, callees and subtypes within two hops of the change. Illustration, not a real repository.'};
+ const paint=m=>{const g=m==='graph';
+  sv.innerHTML=`<circle class="ring${g?' on':''}" cx="260" cy="170" r="100"/><circle class="ring${g?' on':''}" cx="260" cy="170" r="160"/>`+
+   ED.map(([x,y,h])=>`<line class="e${g&&h?' on':''}" x1="${NO[x][0]}" y1="${NO[x][1]}" x2="${NO[y][0]}" y2="${NO[y][1]}"/>`).join('')+
+   Object.entries(NO).map(([k,[x,y,t,h]])=>`<circle class="n${t?' seed':''}${g&&(h===1||h===2)?' hop':''}" cx="${x}" cy="${y}" r="${k==='c'?15:h===1?11:9}"/>`).join('')+
+   `<circle class="chg" cx="260" cy="170" r="22"/>`;
+  cap.textContent=CAP[m];
+  for(const b of document.querySelectorAll('.seg .chip'))b.setAttribute('aria-pressed',b.dataset.m===m)};
+ paint('graph');
+ document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)paint(b.dataset.m)})}
+
+/* ---------- skills with evidence ---------- */
+const SK=[['Languages',['Java','Python','TypeScript','C++','SQL','JavaScript']],
+['Frameworks and libraries',['Spring Boot','Spring AI','FastAPI','React','LangChain','Streamlit','Sentence-Transformers','FastEmbed','PyMuPDF','Pandas','NumPy','Plotly','Pydantic','ReportLab','Scikit-learn','Gradio','JavaParser','Testcontainers']],
+['AI and NLP',['RAG','GraphRAG','Hybrid Search','Azure OpenAI','GPT-4o Vision','Gemini','Ollama','Whisper','Prompt Engineering','NLP','LLaVA','ONNX embeddings','Cross-encoder re-ranking']],
+['Databases and tools',['Neo4j','Cypher','PostgreSQL','Qdrant','MySQL','SQLite','Git','GitHub','Docker','GitLab CI/CD','AWS Elastic Beanstalk','Postman','pytest']]];
+const AL={'Hybrid Search':['hybrid'],'Cross-encoder re-ranking':['cross-encoder'],'ONNX embeddings':['ONNX']};
+const reEsc=k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const evid=s=>{const res=(AL[s]||[s]).map(k=>new RegExp('(^|[^A-Za-z0-9])'+reEsc(k)+'($|[^A-Za-z0-9])','i'));return C.filter(c=>c.g!=='sk'&&res.some(r=>r.test(c.t)))};
+let cur='Python';
+function skills(){
+  $('#groups').innerHTML=SK.map(([g,list])=>`<div class="grp rv"><h3>${esc(g)}</h3><div class="chips">${list.map(s=>{const n=evid(s).length;return `<button class="chip${n?'':' plain'}" type="button" data-s="${esc(s)}" aria-pressed="${s===cur}">${esc(s)}${n?`<sup>${n}</sup>`:''}</button>`}).join('')}</div></div>`).join('');
+  const ev=evid(cur);
+  $('#ev').innerHTML=`<h3>${esc(cur)}</h3><p class="small mute" style="margin-top:6px">${ev.length?`Shown in ${ev.length} passage${ev.length>1?'s':''} of my résumé:`:'Listed in my technical skills. No project passage on this page mentions it yet.'}</p><ol>${ev.map(c=>`<li><b>${esc(G[c.g])}</b>${esc(c.t)}</li>`).join('')}</ol>`;
+}
+skills();
+$('#groups').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.s;skills();for(const el of document.querySelectorAll('#groups .rv'))el.classList.remove('pre');if(innerWidth<860)$('#ev').scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'})});
+
+/* ---------- page chrome: progress, active link, settle-in, tilt, copy ---------- */
+const prog=$('#prog'),links=[...document.querySelectorAll('.links a')];
+const onScroll=()=>{const h=document.documentElement;prog.style.transform=`scaleX(${h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)})`};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main section[id]').forEach(s=>so.observe(s));
+if(!RM){const vo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');vo.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('pre');vo.observe(el)}})}
+if(!RM&&matchMedia('(pointer:fine)').matches)document.querySelectorAll('.tilt').forEach(el=>{
+  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg)`});
+  el.addEventListener('pointerleave',()=>{el.style.transform=''})});
+$('#cp').addEventListener('click',async()=>{const b=$('#cp');try{await navigator.clipboard.writeText($('#em').textContent);b.textContent='Copied'}catch(_){const r=document.createRange();r.selectNodeContents($('#em'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press Ctrl/⌘ C'}setTimeout(()=>{b.textContent='Copy email'},2200)});
+
+run($('#q').value);
+}
+</script>
+</body>
+</html>
